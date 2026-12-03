@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2925">
+  <meta name="description" content="Zoe 的无用小卖部：点开卡片，随机掉落一句奇怪的话。">
+  <title>Zoe 的无用小卖部</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24302a;
+      --muted: #68756c;
+      --paper: #f4f1e9;
+      --card: #fffdf7;
+      --green: #b9d8a7;
+      --blue: #c6d9e3;
+      --yellow: #f0d88b;
+      --orange: #e7aa77;
+      --line: rgba(36, 48, 42, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: max(24px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(240,216,139,.36), transparent 30%),
+        radial-gradient(ellipse at 92% 66%, rgba(198,217,227,.42), transparent 32%),
+        var(--paper);
+      font-family: ui-rounded, "SF Pro Rounded", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .page { width: min(100%, 520px); margin: 0 auto; }
+    .topline { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 30px; }
+    .brand { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+    .brand-mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; color: #f9f7ef; background: #34473c; font-size: 15px; }
+    .status { padding: 7px 11px; border: 1px solid var(--line); border-radius: 99px; color: #536258; background: rgba(255,253,247,.64); font-size: 11px; }
+    .intro { margin-bottom: 23px; }
+    .eyebrow { margin: 0 0 9px; color: #73816f; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    h1 { max-width: 430px; margin: 0; font-size: clamp(34px, 9vw, 48px); line-height: 1.16; letter-spacing: -.055em; }
+    h1 span { color: #65845d; }
+    .sub { margin: 13px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .stage {
+      position: relative; display: grid; min-height: 112px; place-items: center; overflow: hidden;
+      margin: 25px 0 23px; padding: 19px 18px; border: 1px solid rgba(36,48,42,.08); border-radius: 22px;
+      background: rgba(255,253,247,.78); box-shadow: 0 12px 30px rgba(48,58,48,.055);
+      text-align: center; transition: background .25s, transform .25s;
+    }
+    .stage::before, .stage::after { position: absolute; width: 110px; height: 110px; border: 1px solid rgba(78,111,79,.11); border-radius: 50%; content: ""; }
+    .stage::before { left: -52px; top: -53px; }
+    .stage::after { right: -63px; bottom: -67px; width: 145px; height: 145px; }
+    .message { position: relative; z-index: 1; max-width: 370px; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.65; }
+    .message small { display: block; margin-top: 5px; color: #839083; font-size: 12px; font-weight: 500; }
+    .stage.pop { animation: stage-pop .42s cubic-bezier(.2,.8,.25,1); }
+    @keyframes stage-pop { 0% { transform: scale(.97); } 55% { transform: scale(1.025); } 100% { transform: scale(1); } }
+    .choose { margin: 0 2px 12px; color: #7c887c; font-size: 12px; font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .card {
+      position: relative; display: flex; min-width: 0; min-height: 156px; flex-direction: column; align-items: flex-start; justify-content: space-between;
+      padding: 15px 13px 13px; overflow: hidden; border: 1px solid rgba(36,48,42,.08); border-radius: 20px;
+      color: var(--ink); box-shadow: 0 9px 18px rgba(48,58,48,.07); text-align: left; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform .18s, box-shadow .18s;
+    }
+    .card:nth-child(1) { background: var(--green); animation: float 3.2s ease-in-out infinite; }
+    .card:nth-child(2) { background: var(--yellow); animation: float 3.4s .3s ease-in-out infinite; }
+    .card:nth-child(3) { background: var(--blue); animation: float 3.1s .55s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .card.bounce { animation: card-bounce .5s ease !important; }
+    @keyframes card-bounce { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-16px) rotate(-5deg); } 65% { transform: translateY(3px) rotate(3deg); } }
+    .card:active { transform: scale(.94) rotate(-2deg); box-shadow: 0 3px 7px rgba(48,58,48,.1); animation: none; }
+    .card:focus-visible { outline: 3px solid #34473c; outline-offset: 3px; }
+    .card-top { display: flex; width: 100%; justify-content: space-between; align-items: flex-start; }
+    .icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(36,48,42,.09); border-radius: 13px; background: rgba(255,255,255,.4); font-size: 21px; }
+    .arrow { color: rgba(36,48,42,.55); font-size: 17px; }
+    .card-title { display: block; font-size: 15px; font-weight: 850; letter-spacing: -.025em; }
+    .card-hint { display: block; margin-top: 4px; color: rgba(36,48,42,.67); font-size: 11px; }
+    .note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 24px 0 0; color: #7d887e; font-size: 11px; }
+    .note::before, .note::after { width: 20px; height: 1px; background: var(--line); content: ""; }
+    .footer { margin-top: 29px; color: #8a9288; font-size: 11px; text-align: center; }
+    .spark { position: fixed; z-index: 3; pointer-events: none; animation: spark 700ms ease-out forwards; font-size: 18px; }
+    @keyframes spark { to { opacity: 0; transform: translate(var(--dx), -54px) rotate(24deg) scale(.7); } }
+    @media (max-width: 360px) { .cards { gap: 8px; } .card { min-height: 146px; padding: 12px 10px; } .card-title { font-size: 14px; } .card-hint { font-size: 10px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> 无用小卖部</div>
+      <span class="status">店主正在走神</span>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">HEY, ZOE</p>
+      <h1 id="title">Zoe，来都来了。<br><span>随便点点？</span></h1>
+      <p class="sub">这里出售一些没什么用的小句子。<br>零元一份，概不找零 (｡･ω･｡)ﾉ</p>
+    </section>
+
+    <section class="stage" id="stage" aria-live="polite" aria-atomic="true">
+      <p class="message" id="message">本店唯一的经营理念：开着。<small>下面三个东西可以点，别的暂时没有 ↓</small></p>
+    </section>
+
+    <p class="choose">点一下会动，再点一下会换一句</p>
+    <section class="cards" aria-label="随机趣味小卡片">
+      <button class="card" type="button" data-kind="energy" aria-label="打开废话盲盒">
+        <span class="card-top"><span class="icon" aria-hidden="true">☀️</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="card-title">废话盲盒</span><span class="card-hint">内容毫无营养</span></span>
+      </button>
+      <button class="card" type="button" data-kind="brave" aria-label="收听奇怪播报">
+        <span class="card-top"><span class="icon" aria-hidden="true">🧭</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="card-title">奇怪播报</span><span class="card-hint">频道有点跑偏</span></span>
+      </button>
+      <button class="card" type="button" data-kind="break" aria-label="领取摸鱼许可">
+        <span class="card-top"><span class="icon" aria-hidden="true">☕</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span><span class="card-title">摸鱼许可</span><span class="card-hint">盖章机已上线</span></span>
+      </button>
+    </section>
+
+    <p class="note">本店不讲大道理，只负责乱动</p>
+    <footer class="footer">Zoe 限定 · 没事常来发呆 ( ˙꒳˙ )</footer>
+  </main>
+  <script>
+    const messages = {
+      energy: [
+        "这是一句废话。<small>但你点开它的时候，它就变成了被点开的废话。</small>",
+        "我刚刚认真思考了三秒。<small>结论是：三秒过去了 ( ˙꒳˙ )</small>",
+        "如果一只面包上班迟到，<small>它是不是就变成了晚点的吐司？</small>",
+        "本盲盒没有隐藏款。<small>这件事藏得挺深的，现在被你发现了。</small>",
+        "你戳了一下屏幕。<small>屏幕：收到，但我没有手可以戳回去。</small>",
+        "我有一个成熟的想法。<small>先放冰箱，免得熟过头。</small>"
+      ],
+      brave: [
+        "插播：一只土豆宣布自己暂不参与内卷。<small>它目前在锅里，情况比较复杂。</small>",
+        "天气预报：局部地区有猫。<small>请携带纸箱，谨防被占领 (=･ω･=)</small>",
+        "刚收到月亮的消息：今天也不包邮。<small>它说距离有点远，可以理解。</small>",
+        "一只鸽子路过本台，留下重要声明：<small>咕。咕咕。以上是全部内容。</small>",
+        "紧急通知：你的左袜子正在寻找右袜子。<small>洗衣机表示：无可奉告。</small>",
+        "欢迎收听脑内广播。<small>本期节目：那首只记得一句的歌，循环播放。</small>"
+      ],
+      break: [
+        "摸鱼许可证已签发。<small>签发单位：一条不愿透露姓名的鱼 &gt;&lt;(((°&gt;</small>",
+        "当前状态：人在线，脑子去倒水了。<small>归期未定，请勿连续呼叫。</small>",
+        "你已切换至盆栽模式。<small>主要活动：待着。偶尔进行光合作用。</small>",
+        "本次发呆已被记录。<small>记录内容：啥也没发生。非常完整。</small>",
+        "请稍候，大脑正在缓冲……<small>加载进度：薯片、奶茶、想不起来了。</small>",
+        "今日特供：空气一份。<small>无需排队，取之不尽，请慢用 ( ´ ▽ ` )ﾉ</small>"
+      ]
+    };
+    const stage = document.querySelector('#stage');
+    const message = document.querySelector('#message');
+    let last = {};
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const kind = card.dataset.kind;
+        const options = messages[kind];
+        let index = Math.floor(Math.random() * options.length);
+        if (options.length > 1 && index === last[kind]) index = (index + 1) % options.length;
+        last[kind] = index;
+        card.classList.remove('bounce');
+        void card.offsetWidth;
+        card.classList.add('bounce');
+        message.innerHTML = options[index];
+        stage.classList.remove('pop');
+        void stage.offsetWidth;
+        stage.classList.add('pop');
+        const rect = card.getBoundingClientRect();
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.textContent = ['✦', '✧', '☀'][Math.floor(Math.random() * 3)];
+        spark.style.left = `${rect.left + rect.width / 2}px`;
+        spark.style.top = `${rect.top + rect.height / 2}px`;
+        spark.style.setProperty('--dx', `${Math.round(Math.random() * 64 - 32)}px`);
+        document.body.append(spark);
+        window.setTimeout(() => spark.remove(), 720);
+      });
+    });
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('animationend', event => {
+        if (event.animationName === 'card-bounce') card.classList.remove('bounce');
+      });
+    });
+  </script>
+</body>
+</html>
