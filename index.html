@@ -1,83 +1,43 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f1eb">
-  <meta name="description" content="加油 (ง •̀_•́)ง">
-  <title>加油！</title>
-  <style>
-    * { box-sizing: border-box; }
-    :root { color-scheme: light; }
-    body { margin: 0; background: #f2f1eb; color: #293b35; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; overflow: hidden; }
-    main { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(circle at 50% 46%, #e5e9df 0, transparent 55%); }
-    .popup { position: absolute; left: 50%; top: 43%; width: min(264px, calc(100vw - 48px)); padding: 0; border: 1px solid #9ba79c; border-radius: 15px; color: #293b35; background: #fffef9; box-shadow: 0 15px 36px #293b3512, 0 3px 0 #d5d9cf; cursor: pointer; text-align: center; transform: translate(-50%, -50%); -webkit-tap-highlight-color: transparent; touch-action: pan-y; user-select: none; animation: appear .4s ease-out; }
-    .bar { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid #d7ddd3; background: #e4eadf; border-radius: 14px 14px 0 0; font-size: 12px; color: #52634f; }
-    .dots { letter-spacing: 3px; font-size: 10px; }
-    .face { display: block; margin: 24px 8px 12px; font-size: 27px; white-space: nowrap; }
-    .words { display: block; padding: 0 12px 25px; font-size: 30px; font-weight: 750; letter-spacing: .05em; }
-    .popup:focus-visible { outline: 3px solid #546d59; outline-offset: 5px; }
-    .popup.leaving { pointer-events: none; animation: leave .34s ease-in forwards; }
-    .hint { position: absolute; bottom: max(40px, env(safe-area-inset-bottom)); left: 0; right: 0; margin: 0; text-align: center; color: #8a9388; font-size: 12px; letter-spacing: .06em; pointer-events: none; }
-    @keyframes appear { from { opacity: 0; transform: translate(-50%, calc(-50% + 20px)) scale(.87) rotate(-4deg); } to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); } }
-    @keyframes leave { to { opacity: 0; transform: translate(var(--exit, 110vw), -90%) rotate(18deg); } }
-    @media (prefers-reduced-motion: reduce) { .popup, .popup.leaving { animation-duration: .01ms; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eeeae0">
+<meta name="description" content="考试加油！会的全对，蒙的也对。">
+<title>考试加油！</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#263e39;--green:#376352;--paper:#fffdf6}
+body{margin:0;background:#eeeae0;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));background-image:linear-gradient(#455c4810 1px,transparent 1px),linear-gradient(90deg,#455c4810 1px,transparent 1px);background-size:24px 24px}
+.page{position:relative;max-width:480px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;font-family:monospace;font-size:11px;letter-spacing:.12em;color:#69746b}.tag{background:#dfe5d8;border:1px solid #bcc8b7;border-radius:5px;padding:6px 9px;letter-spacing:.04em;font-family:inherit}
+header{margin:32px 0 24px;position:relative} .kicker{font-family:monospace;font-size:11px;letter-spacing:.18em;color:#748177;margin:0 0 9px}h1{font-size:clamp(40px,11vw,56px);line-height:1.13;letter-spacing:-.05em;margin:0;font-weight:850}h1 span{position:relative;white-space:nowrap}h1 span:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:#ddb95e;border-radius:45%;transform:rotate(-2deg);z-index:-1}.subtitle{margin:19px 0 0;font-size:14px;color:#72796d;line-height:1.7}.stamp{position:absolute;right:0;top:5px;display:grid;place-items:center;width:58px;height:58px;border:2px solid #9e6045;border-radius:50%;color:#9e6045;transform:rotate(12deg);font-size:12px;font-weight:750;line-height:1.4;text-align:center;opacity:.85}
+.desk{height:365px;position:relative;margin:8px -7px 0}.sheet{position:absolute;inset:26px 16px 15px;background:var(--paper);border:1px solid #d0cdbf;box-shadow:0 9px 24px #394b3610;transform:rotate(-3deg);padding:23px 22px;border-radius:3px}.sheet:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0,transparent 31px,#63816c12 32px);pointer-events:none}.sheet-title{font-family:monospace;font-size:12px;letter-spacing:.16em;border-bottom:1px solid #8a9784;padding-bottom:12px}.name{font-size:11px;word-spacing:10px;color:#879081;margin-top:15px}.answers{margin-top:30px;display:grid;gap:14px;font-family:monospace;font-size:11px;color:#939d8c}.answer{display:flex;gap:13px;align-items:center}.answer b{font-weight:500;margin-right:3px}.answer i{font-style:normal;border:1px solid #b6c1ad;padding:1px 6px;border-radius:8px}.answer .chosen{background:#456454;color:#fff;border-color:#456454}.sheet-foot{position:absolute;bottom:18px;right:19px;color:#a0a492;font-size:10px;letter-spacing:.15em}.clip{position:absolute;left:30px;top:11px;width:23px;height:57px;border:3px solid #8f9f93;border-radius:14px;transform:rotate(-3deg);z-index:1}.pencil{position:absolute;bottom:9px;right:12px;width:10px;height:151px;background:linear-gradient(90deg,#cfa34a 33%,#e9c76e 33%,#e9c76e 70%,#b58b3b 70%);border-radius:3px 3px 0 0;transform:rotate(18deg);z-index:1}.pencil:after{content:"";position:absolute;bottom:-19px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:19px solid #b69b73}.pencil:before{content:"";position:absolute;top:-10px;left:0;width:10px;height:16px;background:#9ba59a;border-radius:3px 3px 0 0}
+.popup{position:absolute;left:50%;top:46%;width:min(270px,calc(100% - 38px));padding:0;border:1.5px solid #456454;border-radius:12px;color:var(--ink);background:#fffef9;box-shadow:5px 6px 0 #45645425,0 18px 28px #314b3a18;cursor:pointer;text-align:center;transform:translate(-50%,-50%) rotate(2deg);-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none;z-index:3;animation:appear .4s ease-out}.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid #456454;background:#dce7d5;border-radius:10px 10px 0 0;font-size:11px;letter-spacing:.05em}.close{font-size:17px;line-height:1}.face{display:block;margin:21px 8px 10px;font-size:27px;white-space:nowrap}.words{display:block;padding:0 12px 7px;font-size:29px;font-weight:800;letter-spacing:.025em}.detail{display:block;padding:0 12px 23px;color:#7b8777;font-size:11px}.popup:focus-visible{outline:3px solid #af893c;outline-offset:5px}.popup.leaving{pointer-events:none;animation:leave .34s ease-in forwards}
+.doodle{position:absolute;right:13px;top:3px;font-size:23px;color:#b49145;transform:rotate(13deg)}.hint{text-align:center;font-size:12px;color:#7e877b;margin:5px 0 23px;letter-spacing:.04em}.bottom{border-top:1px dashed #adb5a4;padding-top:17px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#788471}.ticket{font-family:monospace;color:#53694f;letter-spacing:.1em}.count{font-variant-numeric:tabular-nums}.spark{position:fixed;z-index:5;pointer-events:none;font-size:18px;color:#9b7b30;animation:spark .65s ease-out forwards}
+@keyframes appear{from{opacity:0;transform:translate(-50%,calc(-50% + 24px)) scale(.85) rotate(-8deg)}to{opacity:1;transform:translate(-50%,-50%) rotate(2deg)}}@keyframes leave{to{opacity:0;transform:translate(var(--exit,110vw),-90%) rotate(22deg)}}@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(50deg)}}
+@media(max-height:720px){header{margin:24px 0 10px}.desk{height:315px}.hint{margin-bottom:18px}}@media(max-width:350px){main{padding-left:16px;padding-right:16px}.stamp{width:49px;height:49px;font-size:10px}h1{font-size:39px}}
+@media(prefers-reduced-motion:reduce){.popup,.popup.leaving,.spark{animation-duration:.01ms}}
+</style>
 </head>
 <body>
-  <main aria-label="加油小弹框">
-    <button class="popup" type="button" aria-label="加油！点一下划走">
-      <span class="bar" aria-hidden="true"><span class="dots">● ● ●</span><span>✧</span></span>
-      <span class="content" aria-live="polite" aria-atomic="true"><span class="face">(ง •̀_•́)ง</span><span class="words">加油！</span></span>
-    </button>
-    <p class="hint">点一下，就飘走了</p>
-  </main>
-  <script>
-    const popup = document.querySelector('.popup');
-    const face = document.querySelector('.face');
-    const words = document.querySelector('.words');
-    const entries = [
-      ['(ง •̀_•́)ง', '加油！'],
-      ['٩(ˊᗜˋ*)و', '冲呀！'],
-      ['(｡•̀ᴗ-)✧', '加油加油'],
-      ['ᕦ(ò_óˇ)ᕤ', '冲冲冲！'],
-      ['ヽ(•̀ω•́ )ゝ', '加——油！'],
-      ['(ง˙∇˙)ว', '再加一勺油']
-    ];
-    let index = 0;
-    let busy = false;
-    let touchX = null;
-    function sendAway(direction = 1) {
-      if (busy) return;
-      busy = true;
-      popup.style.setProperty('--exit', direction < 0 ? '-140vw' : '110vw');
-      popup.classList.add('leaving');
-      window.setTimeout(() => {
-        index = (index + 1 + Math.floor(Math.random() * (entries.length - 1))) % entries.length;
-        face.textContent = entries[index][0];
-        words.textContent = entries[index][1];
-        popup.setAttribute('aria-label', entries[index][1] + ' 点一下划走');
-        const width = popup.offsetWidth;
-        const height = popup.offsetHeight;
-        const area = popup.parentElement;
-        const margin = 24;
-        const rangeX = Math.max(0, area.clientWidth - width - margin * 2);
-        const rangeY = Math.max(0, area.clientHeight - height - 180);
-        popup.style.left = (width / 2 + margin + Math.random() * rangeX) + 'px';
-        popup.style.top = (height / 2 + 60 + Math.random() * rangeY) + 'px';
-        popup.classList.remove('leaving');
-        busy = false;
-      }, 350);
-    }
-    popup.addEventListener('click', () => sendAway());
-    popup.addEventListener('touchstart', event => { touchX = event.changedTouches[0].clientX; }, { passive: true });
-    popup.addEventListener('touchend', event => {
-      if (touchX === null) return;
-      const delta = event.changedTouches[0].clientX - touchX;
-      touchX = null;
-      if (Math.abs(delta) > 30) sendAway(delta < 0 ? -1 : 1);
-    }, { passive: true });
-    popup.addEventListener('touchcancel', () => { touchX = null; }, { passive: true });
-  </script>
+<main><div class="page">
+<div class="top"><span>EXAM DAY / GOOD LUCK</span><span class="tag">考试模式 ON</span></div>
+<header><p class="kicker">THIS ONE'S FOR YOU</p><h1>考试<span>加油！</span></h1><div class="stamp" aria-hidden="true">逢考<br>顺利</div><p class="subtitle">笔已就位，好运也来了。<br>点一下，收一份考前小加油。</p></header>
+<div class="desk">
+<div class="sheet" aria-hidden="true"><div class="sheet-title">考前好运模拟卷</div><div class="name">姓名：________ &nbsp; 科目：好运</div><div class="answers"><div class="answer"><b>01</b><i>A</i><i class="chosen">B</i><i>C</i><i>D</i></div><div class="answer"><b>02</b><i class="chosen">A</i><i>B</i><i>C</i><i>D</i></div><div class="answer"><b>03</b><i>A</i><i>B</i><i>C</i><i class="chosen">D</i></div></div><span class="sheet-foot">请把好运填涂完整 ✓</span></div>
+<span class="clip" aria-hidden="true"></span><span class="pencil" aria-hidden="true"></span><span class="doodle" aria-hidden="true">✧ + ✧</span>
+<button class="popup" type="button" aria-label="考试加油！点一下划走"><span class="bar" aria-hidden="true"><span>一条考前消息</span><span class="close">×</span></span><span class="content" aria-live="polite" aria-atomic="true"><span class="face">(ง •̀_•́)ง</span><span class="words">考试加油！</span><span class="detail">给你一点场外支援</span></span></button>
+</div>
+<p class="hint">点一下弹框，它就嗖地划走了 ↗</p>
+<footer class="bottom"><span class="ticket">GOOD LUCK ✓</span><span class="count">已收到 <b id="count">0</b> 次加油</span></footer>
+</div></main>
+<script>
+const popup=document.querySelector('.popup'),face=document.querySelector('.face'),words=document.querySelector('.words'),detail=document.querySelector('.detail'),count=document.querySelector('#count');
+const entries=[['(ง •̀_•́)ง','考试加油！','给你一点场外支援'],['٩(ˊᗜˋ*)و','会的全对！','让熟悉的题多来一点'],['(｡•̀ᴗ-)✧','蒙的也对！','直觉选手申请出战'],['ᕦ(ò_óˇ)ᕤ','下笔有神！','这支笔今天有点东西'],['ヽ(•̀ω•́ )ゝ','先写名字！','这道题咱们稳稳拿下'],['( ˙꒳˙ )','考完吃顿好的','菜单可以先留一个位置'],['(ง˙∇˙)ว','好运已到场','正在考场外给你挥小旗'],['( •̀ ω •́ )✧','加油加油！','这一条来自场外啦啦队']];
+let index=0,busy=false,touchX=null,total=0;
+function sendAway(direction=1){if(busy)return;busy=true;total++;count.textContent=total;popup.style.setProperty('--exit',direction<0?'-140vw':'110vw');const r=popup.getBoundingClientRect();popup.classList.add('leaving');for(let n=0;n<5;n++){const s=document.createElement('span');s.className='spark';s.setAttribute('aria-hidden','true');s.textContent=n%2?'✧':'✦';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.setProperty('--dx',(Math.random()*180-90)+'px');s.style.setProperty('--dy',(-30-Math.random()*100)+'px');document.body.append(s);setTimeout(()=>s.remove(),700)}setTimeout(()=>{index=(index+1+Math.floor(Math.random()*(entries.length-1)))%entries.length;face.textContent=entries[index][0];words.textContent=entries[index][1];detail.textContent=entries[index][2];popup.setAttribute('aria-label',entries[index][1]+' 点一下划走');const area=popup.parentElement,w=popup.offsetWidth,h=popup.offsetHeight;popup.style.left=(w/2+12+Math.random()*Math.max(0,area.clientWidth-w-24))+'px';popup.style.top=(h/2+32+Math.random()*Math.max(0,area.clientHeight-h-64))+'px';popup.classList.remove('leaving');busy=false},350)}
+popup.addEventListener('click',()=>sendAway());popup.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});popup.addEventListener('touchend',e=>{if(touchX===null)return;const d=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(d)>30)sendAway(d<0?-1:1)},{passive:true});popup.addEventListener('touchcancel',()=>{touchX=null},{passive:true});
+</script>
 </body>
 </html>
